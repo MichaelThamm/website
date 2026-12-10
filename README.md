@@ -10,8 +10,29 @@ This is a repo to host a website using:
 ## Hosted on the Web
 * My page can be found at [www.michaelthamm.com](http://www.michaelthamm.com) which uses some of the Youtube videos to set up a paid custom domain or you can do it free using the herokuapp.com domain.
 
-## Hosted Locally
-* To run the web page locally, run [run-docker.sh](https://github.com/MichaelThamm/website/blob/main/run-docker.sh).
+## Run locally without Docker
+
+For a quick design preview, you only need Python 3. From the repository root, run:
+
+```sh
+python3 serve.py
+```
+
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Edit `app/templates/index.html` or `app/static/style.css` and refresh the browser to see changes. Press Ctrl+C to stop the server. If port 8000 is in use, choose another with `python3 serve.py --port 8080`.
+
+This is a static preview, not the Flask application. It serves the current HTML and assets without installing dependencies, but does not run Flask routes or Jinja template rendering. The Docker-based `run-docker.sh` is still available if needed.
+
+### Preview from a Multipass VM
+
+Run this inside the VM, from the repository root:
+
+```sh
+python3 serve.py --host 0.0.0.0
+```
+
+On your host, run `multipass list` and find the VM's IPv4 address. Open `http://<VM-IP>:8000/` in your host browser, replacing `<VM-IP>` with that address. If you changed the port with `--port`, use that port in the URL. If it doesn't connect, check that the VM is running and that your firewall permits connections to that port.
+
+Binding to `0.0.0.0` makes the preview available on all VM network interfaces, potentially including other devices. Use it only on a trusted network and stop it with Ctrl+C when finished. Without `--host`, the server listens on localhost only.
 
 ## CI/CD Automation
 ![Actions Workflow](https://github.com/MichaelThamm/website/blob/main/readme-samples/worfklow.png)
