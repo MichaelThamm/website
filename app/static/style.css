@@ -112,7 +112,6 @@ h2 { font-size: clamp(3.2rem, 5.4vw, 5.8rem); line-height: 1; margin-bottom: 0; 
 .tool-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .tool-list li { display: flex; align-items: center; gap: .8rem; min-width: 0; min-height: 55px; font-size: .9rem; font-weight: 700; overflow-wrap: anywhere; }
 .tool-list img { width: 40px; height: 40px; flex: none; }
-.tool-monogram { display: grid; place-items: center; width: 40px; height: 40px; flex: none; background: #d5e2be; border-radius: 5px; font: 700 .7rem var(--mono); }
 .spoken { border-top: 1px solid var(--line); }
 .spoken-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .spoken-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); font-weight: 700; }
