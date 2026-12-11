@@ -23,12 +23,24 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             return False
         return True
 
+    def _serve_health(self, *, head=False):
+        if urlsplit(self.path).path != "/health":
+            return False
+        body = b"OK\n"
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        if not head:
+            self.wfile.write(body)
+        return True
+
     def do_GET(self):
-        if self._prepare_path():
+        if not self._serve_health() and self._prepare_path():
             super().do_GET()
 
     def do_HEAD(self):
-        if self._prepare_path():
+        if not self._serve_health(head=True) and self._prepare_path():
             super().do_HEAD()
 
 

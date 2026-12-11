@@ -8,6 +8,11 @@ def index():
     return render_template('index.html')
 
 
+@app.route('/health')
+def health():
+    return 'OK\n', 200, {'Content-Type': 'text/plain; charset=utf-8'}
+
+
 if __name__ == "__main__":
     app.config.update(
         TESTING=True,

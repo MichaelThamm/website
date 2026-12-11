@@ -22,6 +22,8 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Edit `app/templates/index
 
 This is a static preview, not the Flask application. It serves the current HTML and assets without installing dependencies, but does not run Flask routes or Jinja template rendering. The Docker-based `run-docker.sh` is still available if needed.
 
+Both the preview server and Flask respond to `GET /health` and `HEAD /health` with HTTP 200. This is a process liveness check, not a check of external services.
+
 ### Preview from a Multipass VM
 
 Run this inside the VM, from the repository root:
