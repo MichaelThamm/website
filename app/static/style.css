@@ -102,6 +102,7 @@ h2 { font-size: clamp(3.2rem, 5.4vw, 5.8rem); line-height: 1; margin-bottom: 0; 
 .spoken { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
 .toolbox { background: #eff1e8; border-top: 1px solid var(--line); }
 .toolbox h2, .spoken h2 { font-size: clamp(3rem, 4.5vw, 5rem); }
+.path h2 { font-size: clamp(3rem, 4.5vw, 5rem); }
 .toolbox-header { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3.5rem; }
 .section-intro { max-width: 330px; margin: 0; color: #59665a; line-height: 1.7; }
 .tool-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
@@ -116,6 +117,31 @@ h2 { font-size: clamp(3.2rem, 5.4vw, 5.8rem); line-height: 1; margin-bottom: 0; 
 .spoken-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .spoken-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); font-weight: 700; }
 .language-level { color: #b75238; font: 700 .85rem var(--mono); }
+
+.credentials, .path { border-top: 1px solid var(--line); }
+.credentials, .path { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.path .section-intro { margin-top: 1.5rem; }
+.path .roadmap { margin-top: calc(.65rem * 1.6 + 1.8rem); }
+.credentials h2 { font-size: clamp(3rem, 4.5vw, 5rem); }
+.credentials-body { display: grid; gap: 2.5rem; }
+.cert-card { display: flex; align-items: center; gap: 1.5rem; }
+.cert-badge { width: 130px; height: 130px; flex: none; mix-blend-mode: multiply; }
+.cert-title { margin: 0; font-weight: 700; font-size: .95rem; line-height: 1.4; }
+.credentials .spoken-list { margin-top: 0; }
+.background-title { margin: 0 0 1rem; font-size: 1.25rem; letter-spacing: -.04em; }
+.background-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.background-list li { display: flex; flex-direction: column; gap: .25rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.background-list strong { font-size: .95rem; }
+.background-list span { color: #59665a; font-size: .85rem; }
+
+.roadmap { --k: 9px; position: relative; list-style: none; margin: 0; padding: 0; }
+.roadmap::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 2px dotted var(--ink); transform: translateX(-1px); }
+.roadmap li { position: relative; height: calc(var(--months) * var(--k)); }
+.roadmap li::before { content: ""; position: absolute; top: 0; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); transform: translate(-50%, -50%); }
+.roadmap li span { position: absolute; top: 0; transform: translateY(-50%); width: calc(50% - 30px); font-size: .9rem; color: #59665a; }
+.roadmap li strong { color: var(--ink); }
+.roadmap li:nth-child(odd) span { right: calc(50% + 22px); text-align: right; }
+.roadmap li:nth-child(even) span { left: calc(50% + 22px); }
 
 .footer { padding: 5.5rem 8% 2rem; background: var(--ink); color: #f6f5ed; }
 .footer-main { display: flex; justify-content: space-between; gap: 3rem; padding-bottom: 5rem; }
@@ -139,7 +165,7 @@ h2 { font-size: clamp(3.2rem, 5.4vw, 5.8rem); line-height: 1; margin-bottom: 0; 
 }
 @media (max-width: 650px) {
   .site-header { padding: 1rem 5%; min-height: 0; flex-wrap: wrap; gap: 1rem; }
-  .site-header nav { width: 100%; justify-content: space-between; gap: .5rem; }
+  .site-header nav { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
   .site-header nav a { font-size: .78rem; }
   .site-header .nav-resume { padding: .5rem .8rem; }
   .hero { grid-template-columns: 1fr; }
@@ -150,9 +176,13 @@ h2 { font-size: clamp(3.2rem, 5.4vw, 5.8rem); line-height: 1; margin-bottom: 0; 
   .cut { width: min(100%, 280px); }
   .cut-name { font-size: 1.2rem; }
   .section-pad { padding: 4.5rem 6%; }
-  .about, .languages, .spoken { grid-template-columns: 1fr; gap: 2.5rem; }
+  .about, .languages, .spoken, .credentials, .path { grid-template-columns: 1fr; gap: 2.5rem; }
   .places-header, .work-header, .toolbox-header { align-items: flex-start; flex-direction: column; margin-bottom: 2.5rem; }
   .tool-groups { grid-template-columns: 1fr; }
+  .roadmap { --k: 12px; }
+  .path .roadmap { margin-top: 0; }
+  .roadmap::before, .roadmap li::before { left: 5px; }
+  .roadmap li:nth-child(n) span { left: 28px; right: auto; width: auto; white-space: nowrap; text-align: left; }
   .country-list li { min-height: 85px; gap: .65rem; padding: .8rem; font-size: .8rem; }
   .country-list img { width: 32px; height: 22px; }
   .country-number { display: none; }

@@ -37,6 +37,11 @@ class PreviewTest(unittest.TestCase):
                     self.assertIn(f"<span>{tool}</span>", page)
                 self.assertNotIn("OpenCode Go", page)
                 self.assertNotIn('class="section-divider"', page)
+                self.assertIn('class="roadmap"', page)
+                self.assertIn('href="#credentials"', page)
+                self.assertIn('href="#path"', page)
+                self.assertIn("Software Engineer I", page)
+                self.assertIn("LogoAWSSolutionsArchitect.png", page)
                 self.assertIn('class="icon icon-spark"', page)
                 self.assertIn('class="icon icon-arrow"', page)
             with urlopen(base + "/health?probe=1") as response:
