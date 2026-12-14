@@ -28,7 +28,7 @@ class PreviewTest(unittest.TestCase):
             with urlopen(base + "/?method=emailer.py") as response:
                 self.assertEqual(response.status, 200)
                 page = response.read().decode("utf-8")
-                self.assertIn("Embrace", page)
+                self.assertIn("Circuits", page)
                 for language, level in (("English", "C2"), ("German", "C1"), ("Spanish", "A2")):
                     self.assertIn(f"<span>{language}</span><span class=\"language-level\">{level}</span>", page)
                 for group in ("agentic-tools", "systems-tools", "cloud-tools", "infrastructure-tools", "development-tools", "observability-tools"):
@@ -41,7 +41,7 @@ class PreviewTest(unittest.TestCase):
                 self.assertIn('href="#credentials"', page)
                 self.assertIn('href="#path"', page)
                 self.assertIn("Software Engineer I", page)
-                self.assertIn("LogoAWSSolutionsArchitect.png", page)
+                self.assertIn("AWS Certified Solutions Architect", page)
                 self.assertIn('class="icon icon-spark"', page)
                 self.assertIn('class="icon icon-arrow"', page)
             with urlopen(base + "/health?probe=1") as response:
